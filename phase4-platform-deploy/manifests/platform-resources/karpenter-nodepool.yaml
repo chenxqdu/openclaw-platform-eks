@@ -1,0 +1,3 @@
+# Karpenter NodePool for Platform workloads
+# Enable if Karpenter is installed in phase2
+# Reference: openclaw-saas-gcr/infra/k8s-platform/karpenter/nodepool.yaml

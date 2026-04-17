@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-consumer
+  namespace: openclaw-platform
+  labels:
+    app: billing-consumer
+    app.kubernetes.io/part-of: openclaw-platform
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: billing-consumer
+  template:
+    metadata:
+      labels:
+        app: billing-consumer
+    spec:
+      serviceAccountName: platform-api
+      containers:
+        - name: billing-consumer
+          image: REPLACE_ECR_REGISTRY/openclaw-saas-billing-consumer:REPLACE_BILLING_VERSION
+          envFrom:
+            - secretRef:
+                name: platform-secret
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
